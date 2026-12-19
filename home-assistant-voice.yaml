@@ -1528,18 +1528,22 @@ script:
             id(okay_nabu).set_probability_cutoff(cutoff);
             id(hey_jarvis).set_probability_cutoff(cutoff);
             id(hey_mycroft).set_probability_cutoff(cutoff);
+            id(hey_janet).set_probability_cutoff(cutoff);
           } else if (sensitivity == "Slightly sensitive") {
             id(okay_nabu).set_probability_cutoff(217);    // 0.85 -> 0.000 FAPH on DipCo (Manifest's default)
             id(hey_jarvis).set_probability_cutoff(247);   // 0.97 -> 0.563 FAPH on DipCo (Manifest's default)
             id(hey_mycroft).set_probability_cutoff(253);  // 0.99 -> 0.567 FAPH on DipCo
+            id(hey_janet).set_probability_cutoff(253);      // TODO: set probability cutoff
           } else if (sensitivity == "Moderately sensitive") {
             id(okay_nabu).set_probability_cutoff(176);    // 0.69 -> 0.376 FAPH on DipCo
             id(hey_jarvis).set_probability_cutoff(235);   // 0.92 -> 0.939 FAPH on DipCo
             id(hey_mycroft).set_probability_cutoff(242);  // 0.95 -> 1.502 FAPH on DipCo (Manifest's default)
+            id(hey_janet).set_probability_cutoff(235);      // TODO: set probability cutoff
           } else if (sensitivity == "Very sensitive") {
             id(okay_nabu).set_probability_cutoff(143);    // 0.56 -> 0.751 FAPH on DipCo
             id(hey_jarvis).set_probability_cutoff(212);   // 0.83 -> 1.502 FAPH on DipCo
             id(hey_mycroft).set_probability_cutoff(237);  // 0.93 -> 1.878 FAPH on DipCo
+            id(hey_janet).set_probability_cutoff(229);      // TODO: set probability cutoff
           }
 
   # Script used activate the stop word if the TTS step is long.
@@ -1778,6 +1782,10 @@ micro_wake_word:
       id: hey_jarvis
     - model: hey_mycroft
       id: hey_mycroft
+    - model: models/hey_janet.json
+      id: hey_janet
+      probability_cutoff: 0.99
+      sliding_window_size: 4
     - model: https://github.com/kahrendt/microWakeWord/releases/download/stop/stop.json
       id: stop
       internal: true
